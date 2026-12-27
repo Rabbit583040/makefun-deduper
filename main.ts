@@ -3,7 +3,7 @@ const f=readdirSync("/input")[0];
 const b=readFileSync("/input/"+f);
 // walk backwards, hash table open addressing on line bytes
 let lines=0; for(let i=0;i<b.length;i++) if(b[i]===10) lines++;
-let cap=1; while(cap<lines*2) cap*=2;
+let cap=1; while(cap<lines*4) cap*=2;
 const table=new Int32Array(cap).fill(-1); // start offset of kept line, -1 empty; store start+1? use separate
 const starts=new Int32Array(cap);
 const lens=new Int32Array(cap);
